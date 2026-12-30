@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-room-service="solo">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#12172a"><title>洪洞 Online · 槐乡漫游</title><meta name="description" content="从古羊路到莲花城，在洪洞走街串巷，开车、送餐、集齐六盏花灯。"><meta name="referrer" content="no-referrer"><link rel="icon" href="./favicon.svg"><link rel="preload" as="image" href="./ht-dusk-e781218aaba3.webp" media="(aspect-ratio > 4/5)" fetchpriority="high"><link rel="preload" as="image" href="./ht-tall-c0499c029bd8.webp" media="(max-aspect-ratio:4/5)" fetchpriority="high"><link rel="preload" href="./ht-map-a0ff4450c732.bin" as="fetch" crossorigin><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#122c2b;color:#fff9ed;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;user-select:none;overflow:hidden}
+<meta name="theme-color" content="#12172a"><title>洪洞 Online · 槐乡漫游</title><meta name="description" content="从古羊路到莲花城，在洪洞走街串巷，开车、送餐、集齐六盏花灯。"><meta name="referrer" content="no-referrer"><link rel="icon" href="./favicon.svg"><link rel="preload" as="image" href="./ht-dusk-e781218aaba3.webp" media="(aspect-ratio > 4/5)" fetchpriority="high"><link rel="preload" as="image" href="./ht-tall-c0499c029bd8.webp" media="(max-aspect-ratio:4/5)" fetchpriority="high"><link rel="preload" href="./ht-zone0-a16e1a7eaa35.bin" as="fetch" crossorigin><link rel="preload" href="./ht-zone1-28451b87d9e8.bin" as="fetch" crossorigin><link rel="preload" href="./ht-zone2-af953cfe4649.bin" as="fetch" crossorigin><link rel="preload" href="./ht-zone3-4b693689c6a9.bin" as="fetch" crossorigin><link rel="preload" href="./ht-play-ea817f491076.js" as="script" fetchpriority="high"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#122c2b;color:#fff9ed;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;user-select:none;overflow:hidden}
 [hidden]{display:none!important}button,input{font:inherit;color:inherit}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:.5em;cursor:pointer;background:#2c4646;transition:filter .14s,transform .14s;border-radius:13px;font-weight:600;white-space:nowrap;min-height:42px;padding:0 15px}button:hover{filter:brightness(1.18)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #ffc663}button:disabled{opacity:.48;cursor:default}
 svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}#play,#hud,#view,#load,#overlay{position:fixed;inset:0;width:100%;height:100%}#hud{pointer-events:none;--pad:max(22px,env(safe-area-inset-left))}#hud>*{position:absolute}#hud button,#hud a,#hud #touch{pointer-events:auto}#view{display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 i{font-style:normal}
@@ -1234,5 +1234,41 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </script>
-<script src="./ht-play-15d17f05ddd4.js"></script>
+<!-- fflate 0.8.2
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.-->
+<script>
+(()=>{
+ const word=document.getElementById('travelStep'),again=document.getElementById('rideRetry');
+ let done=false;
+ const retry=()=>{document.getElementById('load').classList.add('failed');word.textContent='连接有点慢，轻点重试';again.hidden=false;again.onclick=()=>location.reload()};
+ const timer=setTimeout(()=>{if(!done)retry()},24000);
+ function start(i){
+  const tag=document.createElement('script');tag.src='./ht-play-ea817f491076.js';
+  tag.onload=()=>{clearTimeout(timer);done=true;if(!document.body.dataset.ready){document.getElementById('load').classList.remove('failed');again.hidden=true}};
+  tag.onerror=()=>{if(i<2)setTimeout(()=>start(i+1),450*(1+i));else{clearTimeout(timer);retry()}};
+  document.body.appendChild(tag)
+ }
+ start(0)
+})();
+</script>
 </body></html>
